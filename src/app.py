@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, jsonify
 import socket
 
 app = Flask(__name__)
@@ -6,12 +6,14 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    try:
-        host_name = socket.gethostname()
-        host_ip = socket.gethostbyname(host_name)
-        return render_template("index.html", hostname=host_name, ip=host_ip)
-    except:
-        return render_template("error.html")
+        return "WORKING ON DOCKER"
+
+
+@app.route("/check", methods=["POST"])
+def checker():
+    data = request.get_json()  # get JSON body
+    name = data.get("name", "Guest")  # default to "Guest" if no name
+    return jsonify({"message": f"Hello, {name}! Welcome 🎉"})
 
 
 if __name__ == "__main__":

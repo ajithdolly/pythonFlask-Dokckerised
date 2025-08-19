@@ -1,8 +1,12 @@
-FROM python:3.13-alpine
-LABEL maintainer="lorenz.vanthillo@gmail.com"
-COPY . /app
+FROM python:3.10-slim
+
 WORKDIR /app
+
+COPY requirements.txt .
 RUN pip install -r requirements.txt
+
+COPY . .
+
 EXPOSE 8080
-ENTRYPOINT ["python"]
-CMD ["src/app.py"]
+
+CMD ["python", "src/app.py"]
