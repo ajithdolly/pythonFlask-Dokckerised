@@ -6,7 +6,8 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-        return "WORKING ON DOCKER"
+    name = "WORKING ON DOCKER"
+    return name[4]
 
 
 @app.route("/check", methods=["POST"])
@@ -17,4 +18,4 @@ def checker():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080)
+    app.run(debug=True,host="0.0.0.0", port=8080)
